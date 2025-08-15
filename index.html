@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profit Checker Demo</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #f1f1f1;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+        h1 { margin-bottom: 30px; }
+        ul { list-style: none; padding: 0; font-size: 1.5em; }
+    </style>
+</head>
+<body>
+    <h1>Top 3 Profit Picks</h1>
+    <ul id="picks"></ul>
+
+    <script>
+        const demo_stocks_crypto = [
+            {name: "Bitcoin (BTC)", confidence: 96},
+            {name: "Ethereum (ETH)", confidence: 94},
+            {name: "Tesla (TSLA)", confidence: 92},
+            {name: "Apple (AAPL)", confidence: 91},
+            {name: "Cardano (ADA)", confidence: 90},
+            {name: "Solana (SOL)", confidence: 93},
+            {name: "Binance Coin (BNB)", confidence: 92}
+        ];
+
+        function getRandomTop3() {
+            const shuffled = demo_stocks_crypto.sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, 3);
+        }
+
+        function showTop3() {
+            const top3 = getRandomTop3();
+            const ul = document.getElementById('picks');
+            ul.innerHTML = '';
+            top3.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = `${item.name} — ${item.confidence}% confidence`;
+                ul.appendChild(li);
+            });
+        }
+
+        // Show immediately
+        showTop3();
+        // Refresh every 60 seconds
+        setInterval(showTop3, 60000);
+    </script>
+</body>
+</html>
